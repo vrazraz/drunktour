@@ -36,9 +36,13 @@ export default function RouteScreen() {
       zoomControl: false,
     })
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap',
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '',
+      maxZoom: 19,
     }).addTo(map)
+
+    // Remove Leaflet attribution
+    map.attributionControl.setPrefix('')
 
     mapInstanceRef.current = map
     setMapLoaded(true)
